@@ -1,0 +1,69 @@
+/* Style bersama halaman Register/Login (dipakai via @import di tiap page) */
+.register-page {
+  display: flex;
+  align-items: stretch;
+  min-height: 100vh;
+  background: var(--color-bg-default);
+}
+.content {
+  flex: 1; min-width: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 80px 24px;
+}
+.form-container { display: flex; flex-direction: column; gap: 32px; width: 100%; max-width: 520px; }
+
+.form-header { display: flex; flex-direction: column; gap: 16px; width: 100%; }
+.form-progress { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.step-chip {
+  align-self: flex-start; padding: 4px 10px; border-radius: 15px;
+  background: var(--color-brand-primary-subtle);
+  font-family: var(--font-heading); font-weight: 500;
+  font-size: 12px; line-height: 16px; color: var(--color-brand-primary); white-space: nowrap;
+}
+.progress-track { width: 100%; height: 4px; border-radius: 2px; background: var(--color-bg-surface2); }
+/* Dinamis per langkah: set --progress di elemen (mis. style="--progress: 66.6%") */
+.progress-fill {
+  height: 100%; width: var(--progress, 20%); border-radius: 2px;
+  background: var(--color-brand-accent);
+  transition: width 0.3s ease;
+}
+
+.form-titles { display: flex; flex-direction: column; gap: 8px; }
+.form-title {
+  margin: 0;
+  font-family: var(--font-heading); font-weight: 700;
+  font-size: 28px; line-height: 32px; color: var(--color-text-darker);
+}
+.form-subtitle {
+  margin: 0;
+  font-family: var(--font-heading); font-weight: 400;
+  font-size: 14px; line-height: 20px; color: var(--color-text-body);
+}
+.form-link {
+  font-family: var(--font-heading); font-weight: 600;
+  font-size: 14px; line-height: 20px; color: var(--color-brand-primary); text-decoration: none;
+}
+.form-link:hover { text-decoration: underline; }
+
+.form-fields { display: flex; flex-direction: column; gap: 20px; width: 100%; }
+
+.submit-button {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 48px; padding: 12px 24px; margin-top: 12px;
+  border: none; border-radius: var(--radius-button);
+  background: var(--color-brand-primary);
+  font-family: var(--font-heading); font-weight: 700;
+  font-size: 16px; line-height: 24px; color: #fff; cursor: pointer;
+  font-feature-settings: 'lnum' 1, 'tnum' 1;
+}
+.submit-button:hover { background: #0041cc; }
+
+.button-row { display: flex; gap: 10px; width: 100%; }
+.button-row .back-btn { width: 163px; flex-shrink: 0; }
+.button-row .next-btn { flex: 1; }
+
+@media (max-width: 900px) {
+  .register-page .sidebar { display: none; }
+  .content { padding: 40px 16px; }
+}

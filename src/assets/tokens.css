@@ -1,0 +1,57 @@
+/* Design tokens — diambil dari Figma variables (Admin - Perisaiku Talenta) */
+/* DM Sans: pakai @fontsource/dm-sans v4 (DM Sans VERSI LAMA/statis — metrik sama dgn yang dipakai desainer di Figma;
+   versi baru dari Google Fonts lebih lebar ±10% sehingga text-wrap tidak match). */
+@import '@fontsource/dm-sans/400.css';
+@import '@fontsource/dm-sans/500.css';
+@import '@fontsource/dm-sans/700.css';
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Open+Sans:wght@600&display=swap');
+
+/* Reset — ukuran elemen dihitung TERMASUK padding & border (match perilaku Figma) */
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  /* Brand */
+  --color-brand-primary: #0052ff;        /* bg/brand/primary · text/brand/primary */
+  --color-brand-primary-subtle: #ebf2ff; /* bg/brand/primary-subtle */
+  --color-brand-accent: #ff6b35;         /* bg/brand/accent (progress fill) */
+  --color-brand-logo: #4361ee;           /* kotak logo sidebar */
+
+  /* Gradient sidebar */
+  --gradient-sidebar: linear-gradient(134.33deg, #0041cc 0%, #0052ff 39.01%, #0ea5e9 78.02%);
+
+  /* Text */
+  --color-text-darker: #4c4f59;   /* text/base/darker */
+  --color-text-default: #4c4f59;  /* text/base/default */
+  --color-text-body: #383b46;
+  --color-text-lightest: #c5c6c9; /* placeholder */
+  --color-text-danger: #cc0e0e;   /* asterisk wajib */
+
+  /* Surface & stroke */
+  --color-bg-default: #ffffff;
+  --color-bg-surface1: #f9f9f9;   /* canvas halaman ber-sidebar (bg/base/surface1) */
+  --color-bg-surface2: #f6f4f4;   /* track progress */
+  --color-bg-selected: #ebf2ff;   /* nav aktif (bg/base/selected) */
+  --color-bg-disabled: #f6f4f4;   /* input disabled (bg/base/disabled) */
+  --color-stroke-default: #c5c6c9;
+  --color-stroke-lighter: #e6e6e7;
+
+  /* Feedback (password strength & error — dari Figma variables) */
+  --color-feedback-danger: #f83a1e;   /* bg/feedback/danger */
+  --color-feedback-warning: #ffb40f;  /* bg/feedback/warning */
+  --color-feedback-success: #6acd75;  /* bg/feedback/success */
+  --color-text-lighter: #777980;      /* text/base/lighter (label strength) */
+
+  /* Radius & spacing */
+  --radius-input: 12px;
+  --radius-button: 40px;
+
+  /* Font */
+  --font-heading: 'DM Sans', sans-serif;
+  --font-ui: 'Inter', sans-serif;
+}
+
+/* Figma memakai DM Sans dengan optical size 14 (fontVariationSettings "opsz" 14) —
+   tanpa ini metrik glyph sedikit lebih lebar & text-wrap bisa beda dari desain. */
+body, body * {
+  font-variation-settings: 'opsz' 14;
+}
