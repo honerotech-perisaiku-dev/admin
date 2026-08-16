@@ -1,7 +1,7 @@
 <script setup>
 /**
  * App — hash router sederhana untuk preview standalone (tanpa dependency).
- * Route: #/login · #/register/1..4 · #/result/success · #/result/failed
+ * Route auth terbaru mengikuti section Registration Figma 18:484.
  * Di project utama, ganti dengan vue-router.
  */
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
@@ -9,7 +9,8 @@ import LoginPage from './pages/LoginPage.vue'
 import RegisterStep1 from './pages/RegisterStep1.vue'
 import RegisterStep2 from './pages/RegisterStep2.vue'
 import RegisterStep3 from './pages/RegisterStep3.vue'
-import RegisterStep4 from './pages/RegisterStep4.vue'
+import EmailVerificationPage from './pages/EmailVerificationPage.vue'
+import CompanyVerificationPage from './pages/CompanyVerificationPage.vue'
 import StatusCard from './components/StatusCard.vue'
 import DashboardPage from './pages/DashboardPage.vue'
 import { isLoggedIn } from './lib/api.js'
@@ -28,23 +29,25 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', onHash))
 
 const go = h => { location.hash = h }
 const isDev = import.meta.env.DEV
+const showPreviewNav = isDev && new URLSearchParams(location.search).has('previewNav')
 const rawRoute = computed(() => hash.value.replace(/^#/, ''))
 // Guard sederhana ala website: halaman ber-auth butuh login; login/register dialihkan bila sudah masuk
-const AUTH_PREFIXES = ['/dashboard', '/lowongan', '/pipeline', '/settings']
+const AUTH_PREFIXES = ['/dashboard', '/lowongan', '/pipeline', '/settings', '/onboarding']
 const route = computed(() => {
   const r = rawRoute.value
   if (!r || r === '/') return isLoggedIn() ? '/dashboard' : '/login'
   if (AUTH_PREFIXES.some(p => r.startsWith(p)) && !isLoggedIn()) return isDev ? r : '/login'
-  if (r === '/login' && isLoggedIn()) return '/dashboard'
   return r
 })
 
 const ROUTES = [
   ['/login', 'Login'],
-  ['/register/1', 'Daftar 1'],
-  ['/register/2', 'Daftar 2'],
-  ['/register/3', 'Daftar 3'],
-  ['/register/4', 'Verifikasi'],
+  ['/register/1', 'Daftar'],
+  ['/register/email-sent', 'Verifikasi Email'],
+  ['/onboarding/1', 'Onboarding 1'],
+  ['/onboarding/2', 'Onboarding 2'],
+  ['/onboarding/status', 'Verifikasi Pending'],
+  ['/onboarding/rejected', 'Verifikasi Ditolak'],
   ['/result/success', 'Success'],
   ['/result/failed', 'Failed'],
   ['/dashboard', 'Dashboard'],
@@ -64,16 +67,26 @@ const ROUTES = [
 
 <template>
   <!-- Navigasi preview (hanya utk review; tidak ada di desain) -->
-  <nav v-if="isDev" class="preview-nav">
+  <nav v-if="showPreviewNav" class="preview-nav">
     <a v-for="[path, label] in ROUTES" :key="path" :href="'#' + path"
       class="preview-nav__link" :class="{ 'preview-nav__link--active': route === path }">{{ label }}</a>
   </nav>
 
-  <LoginPage v-if="route === '/login'" @login="go('/dashboard')" />
-  <RegisterStep1 v-else-if="route === '/register/1'" @next="go('/register/2')" />
-  <RegisterStep2 v-else-if="route === '/register/2'" @next="go('/register/3')" @back="go('/register/1')" />
-  <RegisterStep3 v-else-if="route === '/register/3'" @done="go('/register/4')" @back="go('/register/2')" />
-  <RegisterStep4 v-else-if="route === '/register/4'" />
+  <LoginPage v-if="route === '/login'" @login="go($event || '/dashboard')" />
+  <RegisterStep1 v-else-if="route === '/register/1'" @next="go('/register/email-sent')" />
+  <EmailVerificationPage v-else-if="route === '/register/email-sent'" />
+  <RegisterStep2
+    v-else-if="route === '/onboarding/1' || route === '/register/2'"
+    @next="go('/onboarding/2')"
+    @back="go('/login')"
+  />
+  <RegisterStep3
+    v-else-if="route === '/onboarding/2' || route === '/register/3'"
+    @done="go('/onboarding/status')"
+    @back="go('/onboarding/1')"
+  />
+  <CompanyVerificationPage v-else-if="route === '/onboarding/status' || route === '/register/4'" />
+  <CompanyVerificationPage v-else-if="route === '/onboarding/rejected'" state="rejected" />
   <div v-else-if="route === '/result/success'" class="result-preview"><StatusCard variant="success" /></div>
   <div v-else-if="route === '/result/failed'" class="result-preview"><StatusCard variant="failed" /></div>
   <DashboardPage v-else-if="route === '/dashboard'" />
@@ -90,7 +103,7 @@ const ROUTES = [
   <PipelineDetailPage v-else-if="route === '/pipeline/kandidat'" open-profile />
   <AccountProfilePage v-else-if="route === '/settings/akun'" />
   <CompanyProfilePage v-else-if="route === '/settings/perusahaan'" />
-  <LoginPage v-else @login="go('/dashboard')" />
+  <LoginPage v-else @login="go($event || '/dashboard')" />
 </template>
 
 <style scoped>

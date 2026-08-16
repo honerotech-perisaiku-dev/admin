@@ -25,6 +25,7 @@ const emit = defineEmits(['update:modelValue'])
       :id="name" :name="name" class="ta-field__textarea"
       :class="{ 'ta-field__textarea--error': error }"
       :style="{ height: height + 'px' }"
+      :maxlength="maxLength || undefined"
       :placeholder="placeholder" :value="modelValue"
       @input="emit('update:modelValue', $event.target.value)"
     ></textarea>
