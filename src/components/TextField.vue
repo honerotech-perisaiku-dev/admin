@@ -17,6 +17,7 @@ const props = defineProps({
   name: { type: String, default: '' },
   error: { type: String, default: '' },         // pesan error (kosong = tidak error)
   optionalHint: { type: String, default: '' },  // mis. "(opsional)"
+  maxLength: { type: Number, default: 0 },
 })
 const emit = defineEmits(['update:modelValue', 'blur'])
 
@@ -37,6 +38,7 @@ const inputType = computed(() => (isPassword.value && showPassword.value ? 'text
       <input
         :id="name" :name="name" :type="inputType"
         class="text-field__input" :placeholder="placeholder" :value="modelValue"
+        :maxlength="maxLength || undefined"
         @input="emit('update:modelValue', $event.target.value)"
         @blur="emit('blur')"
       />
